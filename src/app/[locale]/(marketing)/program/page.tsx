@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ProgramIcon } from "@/components/ui/CountryFlag";
 import {
   Card,
   CardContent,
@@ -263,9 +264,12 @@ export default async function ProgramsPage({
             <Card key={program.id} className="flex flex-col justify-between">
               <CardHeader>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-2xl" aria-hidden="true">
-                    {program.flagEmoji}
-                  </span>
+                  <ProgramIcon
+                    slug={program.slug}
+                    category={program.category}
+                    flagEmoji={program.flagEmoji}
+                    size="md"
+                  />
                   <Badge variant={program.category === "language" ? "secondary" : "default"}>
                     {program.category === "language" ? t("filterLanguage") : t("filterBimbel")}
                   </Badge>

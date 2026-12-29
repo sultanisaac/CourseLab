@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ProgramIcon } from "@/components/ui/CountryFlag";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -124,7 +125,13 @@ export default async function TutorProfilePage({
                       params: { language: program.slug },
                     }}
                   >
-                    {program.flagEmoji} {getLocalizedText(program.name, locale)}
+                    <ProgramIcon
+                      slug={program.slug}
+                      category={program.category}
+                      flagEmoji={program.flagEmoji}
+                      size="xs"
+                    />
+                    <span>{getLocalizedText(program.name, locale)}</span>
                   </Link>
                 ) : (
                   <Link
@@ -133,7 +140,13 @@ export default async function TutorProfilePage({
                       params: { level: program.slug },
                     }}
                   >
-                    {program.flagEmoji} {getLocalizedText(program.name, locale)}
+                    <ProgramIcon
+                      slug={program.slug}
+                      category={program.category}
+                      flagEmoji={program.flagEmoji}
+                      size="xs"
+                    />
+                    <span>{getLocalizedText(program.name, locale)}</span>
                   </Link>
                 )}
               </Button>

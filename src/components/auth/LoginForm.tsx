@@ -189,10 +189,12 @@ export function LoginForm({ demoAccounts = [] }: LoginFormProps) {
                   setPassword(acct.password);
                   submitCredentials(acct.email, acct.password);
                 }}
-                className="border-border hover:border-brand-primary hover:bg-surface-tint flex min-h-12 cursor-pointer flex-col items-start rounded-lg border bg-white px-3 py-2 text-left transition-colors"
+                className="border-border hover:border-brand-primary hover:bg-surface-tint flex min-h-12 min-w-0 cursor-pointer flex-col items-start rounded-lg border bg-white px-3 py-2 text-left transition-colors"
               >
                 <span className="text-brand-primary text-xs font-bold">{acct.label}</span>
-                <span className="text-muted-foreground font-mono text-[11px]">{acct.email}</span>
+                <span className="text-muted-foreground font-mono text-[11px] break-all">
+                  {acct.email}
+                </span>
               </button>
             ))}
           </div>

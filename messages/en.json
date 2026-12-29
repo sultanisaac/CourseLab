@@ -12,6 +12,7 @@
     "viewAll": "View All",
     "backToHome": "Back to Home",
     "learnMore": "Learn More",
+    "viewProfile": "View Profile",
     "bookFreeTrial": "Book Free Trial",
     "login": "Log In",
     "register": "Sign Up",
@@ -676,6 +677,11 @@
       "deleteButton": "Request Account Deletion",
       "deleteConfirmPrompt": "Your deletion request has been recorded for Admin verification. Reference ID: {id}"
     }
+  },
+  "PrototypeBanner": {
+    "badge": "PROTOTYPE",
+    "message": "This website is an interactive CourseLab prototype using sample placeholder data (branches, pricing, and simulated checkout).",
+    "dismissLabel": "Dismiss prototype announcement"
   },
   "ErrorPage": {
     "title": "Something went wrong",

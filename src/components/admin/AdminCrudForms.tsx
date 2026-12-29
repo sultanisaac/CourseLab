@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { PROGRAM_ICON_OPTIONS, ProgramIcon } from "@/components/ui/CountryFlag";
 import { useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { Branch, BusinessSettings, Program, Tutor } from "@/lib/schemas/catalog";
@@ -20,7 +21,7 @@ export function AdminCreateProgramForm() {
   const router = useRouter();
   const [slug, setSlug] = useState("");
   const [category, setCategory] = useState<"language" | "bimbel">("language");
-  const [flagEmoji, setFlagEmoji] = useState("🇫🇷");
+  const [flagEmoji, setFlagEmoji] = useState("fr");
   const [nameId, setNameId] = useState("");
   const [nameEn, setNameEn] = useState("");
   const [descId, setDescId] = useState("");
@@ -76,13 +77,26 @@ export function AdminCreateProgramForm() {
           <option value="language">Foreign Language</option>
           <option value="bimbel">Bimbel</option>
         </select>
-        <input
-          placeholder="Emoji (e.g. 🇫🇷)"
-          value={flagEmoji}
-          onChange={(e) => setFlagEmoji(e.target.value)}
-          required
-          className="border-border min-h-11 rounded-lg border bg-white px-3 text-sm"
-        />
+        <div className="border-border flex items-center gap-2 rounded-lg border bg-white px-2.5">
+          <ProgramIcon
+            slug={slug || flagEmoji}
+            category={category}
+            flagEmoji={flagEmoji}
+            size="sm"
+          />
+          <select
+            aria-label="Program Flag or Icon"
+            value={flagEmoji}
+            onChange={(e) => setFlagEmoji(e.target.value)}
+            className="min-h-11 w-full bg-transparent text-sm focus:outline-none"
+          >
+            {PROGRAM_ICON_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <input

@@ -63,6 +63,7 @@ test.describe("Phase 5 Xendit payments, webhooks, discounts, PDF receipts, and m
     expect(pdfBuffer.subarray(0, 8).toString("utf8")).toBe("%PDF-1.4");
 
     // 4. Enroll Child 2 -> automatic 10% Sibling Discount -> Pay via BCA VA!
+    await page.waitForLoadState("networkidle");
     await page.getByTestId("enroll-program-select").selectOption("japanese");
     await page.getByTestId("enroll-student-input").fill("Bima Sibling");
     await page.getByTestId("enroll-submit-button").click();
@@ -107,6 +108,7 @@ test.describe("Phase 5 Xendit payments, webhooks, discounts, PDF receipts, and m
     expect(dupJson.data.duplicate).toBe(true);
 
     // 6. Create a 3rd unpaid invoice, then log in as Admin and mark it Paid Manually with audit note
+    await page.waitForLoadState("networkidle");
     await page.getByTestId("enroll-program-select").selectOption("korean");
     await page.getByTestId("enroll-student-input").fill("Citra Manual");
     await page.getByTestId("enroll-submit-button").click();

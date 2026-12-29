@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PlacementQuizClient } from "@/components/booking/PlacementQuizClient";
 import { Button } from "@/components/ui/button";
+import { ProgramIcon } from "@/components/ui/CountryFlag";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getLocalizedText } from "@/lib/schemas/common";
@@ -70,7 +71,13 @@ export default async function PlacementTestPage({
               asChild
             >
               <Link href={{ pathname: "/tes-penempatan", query: { bahasa: program.slug } }}>
-                {program.flagEmoji} {getLocalizedText(program.name, locale)}
+                <ProgramIcon
+                  slug={program.slug}
+                  category={program.category}
+                  flagEmoji={program.flagEmoji}
+                  size="xs"
+                />
+                <span>{getLocalizedText(program.name, locale)}</span>
               </Link>
             </Button>
           ))}

@@ -17,6 +17,7 @@ import { FaqAccordion } from "@/components/marketing/FaqAccordion";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ProgramIcon } from "@/components/ui/CountryFlag";
 import {
   Card,
   CardContent,
@@ -186,9 +187,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Card key={program.id} className="flex flex-col justify-between">
                 <CardHeader>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-2xl" aria-hidden="true">
-                      {program.flagEmoji}
-                    </span>
+                    <ProgramIcon
+                      slug={program.slug}
+                      category={program.category}
+                      flagEmoji={program.flagEmoji}
+                      size="md"
+                    />
                     <Badge variant="secondary">{program.levels[0]}</Badge>
                   </div>
                   <CardTitle className="mt-3">{getLocalizedText(program.name, locale)}</CardTitle>
@@ -247,9 +251,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {bimbelPrograms.map((program) => (
               <Card key={program.id} className="flex flex-col justify-between bg-white">
                 <CardHeader>
-                  <span className="text-2xl" aria-hidden="true">
-                    {program.flagEmoji}
-                  </span>
+                  <ProgramIcon
+                    slug={program.slug}
+                    category={program.category}
+                    flagEmoji={program.flagEmoji}
+                    size="md"
+                  />
                   <CardTitle className="mt-2">{getLocalizedText(program.name, locale)}</CardTitle>
                   <CardDescription>
                     {getLocalizedText(program.shortDescription, locale)}
@@ -335,9 +342,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       alt={tutor.name}
                       width={56}
                       height={56}
-                      className="border-border h-14 w-14 rounded-full border object-cover"
+                      className="border-border h-14 w-14 shrink-0 rounded-full border object-cover"
                     />
-                    <div>
+                    <div className="min-w-0">
                       <CardTitle className="text-base">{tutor.name}</CardTitle>
                       <p className="text-muted-foreground text-xs">
                         {tCommon("yearsExp", { years: tutor.experienceYears })}
@@ -363,7 +370,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <CardFooter>
                   <Button variant="outline" size="sm" asChild className="w-full">
                     <Link href={{ pathname: "/pengajar/[slug]", params: { slug: tutor.slug } }}>
-                      {tCommon("learnMore")}: {tutor.name}
+                      <span>{tCommon("viewProfile")}</span>
+                      <span className="sr-only"> {tutor.name}</span>
                     </Link>
                   </Button>
                 </CardFooter>

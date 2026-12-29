@@ -84,19 +84,25 @@ export async function Header() {
           </Suspense>
 
           {currentUser ? (
-            <Button variant="outline" size="sm" asChild data-testid="header-portal-link">
+            <Button
+              variant="outline"
+              size="sm"
+              asChild
+              data-testid="header-portal-link"
+              className="shrink-0 whitespace-nowrap"
+            >
               <Link href={portalHref}>
-                <UserCircle2 className="h-4 w-4" aria-hidden="true" />
+                <UserCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {currentUser.name}
               </Link>
             </Button>
           ) : (
-            <Button variant="outline" size="sm" asChild>
+            <Button variant="outline" size="sm" asChild className="shrink-0 whitespace-nowrap">
               <Link href="/masuk">{tCommon("login")}</Link>
             </Button>
           )}
 
-          <Button variant="cta" size="sm" asChild>
+          <Button variant="cta" size="sm" asChild className="shrink-0 whitespace-nowrap">
             <Link href="/trial">{tCommon("bookFreeTrial")}</Link>
           </Button>
         </div>

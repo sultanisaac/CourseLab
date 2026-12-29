@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AdminCreateProgramForm } from "@/components/admin/AdminCrudForms";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ProgramIcon } from "@/components/ui/CountryFlag";
 import type { Locale } from "@/i18n/routing";
 import { getLocalizedText } from "@/lib/schemas/common";
 import { requireRole } from "@/server/auth/session";
@@ -41,9 +42,12 @@ export default async function AdminProgramsPage({
           <Card key={program.id}>
             <CardHeader>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xl" aria-hidden="true">
-                  {program.flagEmoji}
-                </span>
+                <ProgramIcon
+                  slug={program.slug}
+                  category={program.category}
+                  flagEmoji={program.flagEmoji}
+                  size="md"
+                />
                 <Badge variant="secondary">{program.category}</Badge>
               </div>
               <CardTitle className="mt-2 text-lg">

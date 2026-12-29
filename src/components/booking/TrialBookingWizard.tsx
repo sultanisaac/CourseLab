@@ -6,6 +6,7 @@ import { Calendar, CheckCircle2, Download, MessageCircle } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ProgramIcon } from "@/components/ui/CountryFlag";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -430,9 +431,12 @@ export function TrialBookingWizard({
                           : "border-border hover:bg-surface-tint/40 flex min-h-14 cursor-pointer items-center gap-2.5 rounded-xl border bg-white px-3.5 py-2.5 text-left"
                       }
                     >
-                      <span className="text-xl" aria-hidden="true">
-                        {program.flagEmoji}
-                      </span>
+                      <ProgramIcon
+                        slug={program.slug}
+                        category={program.category}
+                        flagEmoji={program.flagEmoji}
+                        size="sm"
+                      />
                       <span className="text-text-strong text-sm font-semibold">
                         {getLocalizedText(program.name, locale)}
                       </span>

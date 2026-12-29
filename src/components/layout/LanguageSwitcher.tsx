@@ -3,13 +3,14 @@
 import { useTransition } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { CountryFlag, type FlagCode } from "@/components/ui/CountryFlag";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { type Locale, LOCALE_COOKIE_MAX_AGE, LOCALE_COOKIE_NAME, LOCALES } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-const LOCALE_META: Record<Locale, { short: string; flag: string; label: string }> = {
-  id: { short: "ID", flag: "🇮🇩", label: "ID (Bahasa Indonesia)" },
-  en: { short: "EN", flag: "🇬🇧", label: "EN (English)" },
+const LOCALE_META: Record<Locale, { short: string; flagCode: FlagCode; label: string }> = {
+  id: { short: "ID", flagCode: "id", label: "ID (Bahasa Indonesia)" },
+  en: { short: "EN", flagCode: "gb", label: "EN (English)" },
 };
 
 interface LanguageSwitcherProps {
@@ -158,7 +159,7 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
                 : "text-brand-primary hover:bg-white",
             )}
           >
-            <span aria-hidden="true">{meta.flag}</span>
+            <CountryFlag code={meta.flagCode} size="xs" />
             <span>{meta.short}</span>
           </button>
         );

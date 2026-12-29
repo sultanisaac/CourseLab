@@ -12,6 +12,7 @@
     "viewAll": "Lihat Semua",
     "backToHome": "Kembali ke Beranda",
     "learnMore": "Pelajari Lebih Lanjut",
+    "viewProfile": "Lihat Profil",
     "bookFreeTrial": "Coba Kelas Gratis",
     "login": "Masuk",
     "register": "Daftar",
@@ -676,6 +677,11 @@
       "deleteButton": "Ajukan Penghapusan Akun",
       "deleteConfirmPrompt": "Permintaan penghapusan akun Anda telah dicatat untuk verifikasi Admin. Kode referensi: {id}"
     }
+  },
+  "PrototypeBanner": {
+    "badge": "PROTOTIPE",
+    "message": "Website ini adalah prototipe interaktif CourseLab dengan data contoh (alamat cabang, harga, dan simulasi pembayaran).",
+    "dismissLabel": "Tutup pengumuman prototipe"
   },
   "ErrorPage": {
     "title": "Terjadi kendala saat memuat halaman",

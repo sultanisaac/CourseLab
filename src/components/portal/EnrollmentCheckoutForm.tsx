@@ -96,7 +96,7 @@ export function EnrollmentCheckoutForm({
               >
                 {programs.map((program) => (
                   <option key={program.id} value={program.slug}>
-                    {program.flagEmoji} {getLocalizedText(program.name, locale)}
+                    {getLocalizedText(program.name, locale)}
                   </option>
                 ))}
               </select>

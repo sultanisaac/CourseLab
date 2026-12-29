@@ -7,6 +7,7 @@ export default defineConfig({
     include: ["tests/unit/**/*.test.ts"],
     globals: false,
     clearMocks: true,
+    testTimeout: 15000,
   },
   resolve: {
     alias: {

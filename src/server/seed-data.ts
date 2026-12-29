@@ -25,7 +25,7 @@ export const SEED_PROGRAMS: Program[] = [
     slug: "mandarin",
     category: "language",
     languageCode: "zh",
-    flagEmoji: "🇨🇳",
+    flagEmoji: "cn",
     name: { id: "Bahasa Mandarin", en: "Mandarin Chinese" },
     shortDescription: {
       id: "Kurikulum HSK 1–6 & YCT untuk anak, remaja, hingga profesional.",
@@ -49,7 +49,7 @@ export const SEED_PROGRAMS: Program[] = [
     slug: "japanese",
     category: "language",
     languageCode: "ja",
-    flagEmoji: "🇯🇵",
+    flagEmoji: "jp",
     name: { id: "Bahasa Jepang", en: "Japanese" },
     shortDescription: {
       id: "Jalur JLPT N5–N1, NAT-Test, dan persiapan kerja Tokutei Ginou (SSW).",
@@ -73,7 +73,7 @@ export const SEED_PROGRAMS: Program[] = [
     slug: "german",
     category: "language",
     languageCode: "de",
-    flagEmoji: "🇩🇪",
+    flagEmoji: "de",
     name: { id: "Bahasa Jerman", en: "German" },
     shortDescription: {
       id: "CEFR A1–C1, Goethe-Zertifikat, serta persiapan Ausbildung & Studienkolleg.",
@@ -97,7 +97,7 @@ export const SEED_PROGRAMS: Program[] = [
     slug: "english",
     category: "language",
     languageCode: "en",
-    flagEmoji: "🇬🇧",
+    flagEmoji: "gb",
     name: { id: "Bahasa Inggris", en: "English" },
     shortDescription: {
       id: "CEFR A1–C2, IELTS, TOEFL iBT/ITP, TOEIC, dan Business English.",
@@ -121,7 +121,7 @@ export const SEED_PROGRAMS: Program[] = [
     slug: "indonesian",
     category: "language",
     languageCode: "id",
-    flagEmoji: "🇮🇩",
+    flagEmoji: "id",
     name: {
       id: "Bahasa Indonesia (BIPA)",
       en: "Indonesian for Foreigners (BIPA)",
@@ -148,7 +148,7 @@ export const SEED_PROGRAMS: Program[] = [
     slug: "korean",
     category: "language",
     languageCode: "ko",
-    flagEmoji: "🇰🇷",
+    flagEmoji: "kr",
     name: { id: "Bahasa Korea", en: "Korean" },
     shortDescription: {
       id: "Hangeul hingga TOPIK I (1–2), TOPIK II (3–6), dan EPS-TOPIK.",
@@ -177,7 +177,7 @@ export const SEED_PROGRAMS: Program[] = [
     slug: "spanish",
     category: "language",
     languageCode: "es",
-    flagEmoji: "🇪🇸",
+    flagEmoji: "es",
     name: { id: "Bahasa Spanyol", en: "Spanish" },
     shortDescription: {
       id: "CEFR A1–C1 dengan fokus sertifikasi DELE dan SIELE.",
@@ -203,7 +203,7 @@ export const SEED_PROGRAMS: Program[] = [
     slug: "sd",
     category: "bimbel",
     languageCode: null,
-    flagEmoji: "📘",
+    flagEmoji: "sd",
     name: { id: "Bimbel SD (Kelas 1–6)", en: "Primary Tutoring (Grade 1–6)" },
     shortDescription: {
       id: "Pendampingan belajar interaktif Matematika, IPA, Bahasa Indonesia, dan Bahasa Inggris.",
@@ -227,7 +227,7 @@ export const SEED_PROGRAMS: Program[] = [
     slug: "smp",
     category: "bimbel",
     languageCode: null,
-    flagEmoji: "📗",
+    flagEmoji: "smp",
     name: { id: "Bimbel SMP (Kelas 7–9)", en: "Junior High Tutoring (Grade 7–9)" },
     shortDescription: {
       id: "Penguatan konsep Matematika, IPA, Bahasa Inggris, dan persiapan ujian sekolah.",
@@ -251,7 +251,7 @@ export const SEED_PROGRAMS: Program[] = [
     slug: "sma",
     category: "bimbel",
     languageCode: null,
-    flagEmoji: "📙",
+    flagEmoji: "sma",
     name: { id: "Bimbel SMA (Kelas 10–12)", en: "Senior High Tutoring (Grade 10–12)" },
     shortDescription: {
       id: "Matematika, Fisika, Kimia, Biologi, Ekonomi, dan Bahasa Inggris tingkat SMA.",
@@ -275,7 +275,7 @@ export const SEED_PROGRAMS: Program[] = [
     slug: "utbk-snbt",
     category: "bimbel",
     languageCode: null,
-    flagEmoji: "🎯",
+    flagEmoji: "utbk",
     name: { id: "Persiapan UTBK-SNBT", en: "UTBK-SNBT Prep" },
     shortDescription: {
       id: "Drilling TPS, Literasi, Penalaran Matematika, dan tryout berkala dengan analisis skor.",
@@ -304,7 +304,7 @@ export const SEED_PROGRAMS: Program[] = [
     slug: "international",
     category: "bimbel",
     languageCode: null,
-    flagEmoji: "🌐",
+    flagEmoji: "intl",
     name: {
       id: "Kurikulum Internasional (Cambridge / IB)",
       en: "International Curriculum (Cambridge / IB)",

@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ProgramIcon } from "@/components/ui/CountryFlag";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -86,7 +87,13 @@ export default async function TutorsPage({
                 asChild
               >
                 <Link href={{ pathname: "/pengajar", query: buildQuery({ bahasa: p.slug }) }}>
-                  {p.flagEmoji} {getLocalizedText(p.name, locale)}
+                  <ProgramIcon
+                    slug={p.slug}
+                    category={p.category}
+                    flagEmoji={p.flagEmoji}
+                    size="xs"
+                  />
+                  <span>{getLocalizedText(p.name, locale)}</span>
                 </Link>
               </Button>
             ))}
@@ -129,9 +136,9 @@ export default async function TutorsPage({
                     alt={tutor.name}
                     width={64}
                     height={64}
-                    className="border-border h-16 w-16 rounded-full border object-cover"
+                    className="border-border h-16 w-16 shrink-0 rounded-full border object-cover"
                   />
-                  <div>
+                  <div className="min-w-0">
                     <CardTitle className="text-lg">{tutor.name}</CardTitle>
                     <p className="text-muted-foreground text-xs">
                       {tCommon("yearsExp", { years: tutor.experienceYears })}

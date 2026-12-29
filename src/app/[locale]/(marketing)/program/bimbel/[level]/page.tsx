@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ProgramIcon } from "@/components/ui/CountryFlag";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -92,9 +93,13 @@ export default async function BimbelDetailPage({
       />
 
       <div className="from-brand-primary to-brand-primary-dark rounded-2xl bg-gradient-to-br p-8 text-white sm:p-10">
-        <span className="text-4xl" aria-hidden="true">
-          {program.flagEmoji}
-        </span>
+        <ProgramIcon
+          slug={program.slug}
+          category={program.category}
+          flagEmoji={program.flagEmoji}
+          size="lg"
+          tone="dark"
+        />
         <h1 className="font-heading mt-4 text-4xl font-bold text-white">{programName}</h1>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/90">
           {getLocalizedText(program.description, locale)}

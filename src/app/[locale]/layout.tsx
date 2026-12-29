@@ -6,6 +6,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { AnnouncementBanner } from "@/components/layout/AnnouncementBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { PrototypeBanner } from "@/components/layout/PrototypeBanner";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { routing } from "@/i18n/routing";
 import "@/styles/globals.css";
@@ -75,6 +76,7 @@ export default async function LocaleLayout({
     <html lang={locale} className={`${barlow.variable} ${roboto.variable}`}>
       <body className="bg-background text-text-body flex min-h-screen flex-col font-sans">
         <NextIntlClientProvider messages={messages}>
+          <PrototypeBanner />
           <AnnouncementBanner locale={locale} />
           <Header />
           <main id="main-content" className="flex-1">

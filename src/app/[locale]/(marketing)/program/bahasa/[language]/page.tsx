@@ -7,6 +7,7 @@ import { FaqAccordion } from "@/components/marketing/FaqAccordion";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ProgramIcon } from "@/components/ui/CountryFlag";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -94,9 +95,13 @@ export default async function LanguageDetailPage({
       {/* Hero Header */}
       <div className="from-brand-primary to-brand-primary-dark rounded-2xl bg-gradient-to-br p-8 text-white sm:p-10">
         <div className="flex items-center gap-3">
-          <span className="text-4xl" aria-hidden="true">
-            {program.flagEmoji}
-          </span>
+          <ProgramIcon
+            slug={program.slug}
+            category={program.category}
+            flagEmoji={program.flagEmoji}
+            size="lg"
+            tone="dark"
+          />
           <Badge className="border border-white/25 bg-white/10 text-white">
             {program.levels[0]} → {program.levels[program.levels.length - 1]}
           </Badge>

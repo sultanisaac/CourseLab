@@ -3,6 +3,7 @@ import { Calendar, Clock, MapPin, User } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ProgramIcon } from "@/components/ui/CountryFlag";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -139,7 +140,13 @@ export default async function SchedulePage({
                   query: buildScheduleQuery(filters, { bahasa: p.slug }),
                 }}
               >
-                {p.flagEmoji} {getLocalizedText(p.name, locale)}
+                <ProgramIcon
+                  slug={p.slug}
+                  category={p.category}
+                  flagEmoji={p.flagEmoji}
+                  size="xs"
+                />
+                <span>{getLocalizedText(p.name, locale)}</span>
               </Link>
             </Button>
           ))}
