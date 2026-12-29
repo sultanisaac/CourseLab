@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* CourseLab Brand Tokens (lister.co.id inspired) */
+  --brand-primary: #003a84;
+  --brand-primary-light: #0048a6;
+  --brand-primary-dark: #002a61;
+  --brand-secondary: #e72e3c;
+  --brand-secondary-light: #eb676f;
+  --brand-secondary-dark: #b82e32;
+  --surface-muted: #ededed;
+  --border-token: #e6e6e6;
+  --text-strong: #000000;
+  --text-body: #333333;
+  --surface-tint: #f0f6ff;
+  --white: #ffffff;
+
+  /* Status Tokens */
+  --status-success: #16a34a;
+  --status-warning: #f59e0b;
+  --status-danger: var(--brand-secondary);
+  --status-info: var(--brand-primary-light);
+
+  /* shadcn/ui Semantic Variable Mapping */
+  --background: var(--white);
+  --foreground: var(--text-body);
+  --card: var(--white);
+  --card-foreground: var(--text-body);
+  --popover: var(--white);
+  --popover-foreground: var(--text-body);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--white);
+  --secondary: var(--surface-tint);
+  --secondary-foreground: var(--brand-primary);
+  --muted: var(--surface-muted);
+  --muted-foreground: #555555;
+  --accent: var(--surface-tint);
+  --accent-foreground: var(--brand-primary);
+  --destructive: var(--brand-secondary);
+  --destructive-foreground: var(--white);
+  --border: var(--border-token);
+  --input: var(--border-token);
+  --ring: var(--brand-primary-light);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  /* Brand Colors */
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-light: var(--brand-primary-light);
+  --color-brand-primary-dark: var(--brand-primary-dark);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-secondary-light: var(--brand-secondary-light);
+  --color-brand-secondary-dark: var(--brand-secondary-dark);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-tint: var(--surface-tint);
+  --color-text-strong: var(--text-strong);
+  --color-text-body: var(--text-body);
+
+  /* Status Colors */
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-danger: var(--status-danger);
+  --color-status-info: var(--status-info);
+
+  /* shadcn/ui Semantic Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Typography */
+  --font-sans: var(--font-roboto), "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-barlow), "Barlow", ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-text-body font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-text-strong;
+  }
+
+  h1,
+  h2 {
+    @apply font-bold tracking-tight;
+  }
+
+  h3,
+  h4 {
+    @apply font-semibold tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-ring outline-2 outline-offset-2;
+  }
+}
