@@ -122,8 +122,9 @@ pnpm test:e2e      # Playwright E2E suite (Phases 1 to 7; run pnpm build first)
 1. Push this repository to GitHub and import it in the [Vercel Dashboard](https://vercel.com/new).
 2. In your Vercel Project, open **Storage -> Create Database -> Upstash -> Upstash for Redis** (via Vercel Marketplace) and connect it to the project. Vercel automatically injects `KV_REST_API_URL` and `KV_REST_API_TOKEN` across Preview & Production environments.
 3. Add your remaining production environment variables (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `AUTH_SECRET`, `CRON_SECRET`, `XENDIT_SECRET_KEY`, `XENDIT_WEBHOOK_TOKEN`, `RESEND_API_KEY`, `EMAIL_FROM`).
-4. Deploy! Vercel automatically provisions the 3 cron jobs defined in `vercel.json`:
+4. Deploy! Because Vercel Hobby limits accounts to daily crons (max 2), all 3 cron jobs are triggered via the included GitHub Actions workflow (`.github/workflows/cron-jobs.yml`) instead of `vercel.json`:
    - `/api/cron/trial-reminders` (hourly)
    - `/api/cron/billing` (daily at 00:00 UTC)
    - `/api/cron/backup` (daily at 02:00 UTC)
+     After deploying, add `APP_URL` and `CRON_SECRET` in your GitHub repo's **Settings -> Secrets and variables -> Actions** (matching the `CRON_SECRET` set in Vercel), or schedule the 3 GET endpoints on a free external service like `cron-job.org` with header `Authorization: Bearer <CRON_SECRET>`.
 5. After the first deploy, run `pnpm seed` once against your Upstash Redis credentials to populate the initial catalog and admin account, then update placeholder addresses, WhatsApp number, and IDR pricing from `/id/admin/pengaturan` and `/id/admin/program`.

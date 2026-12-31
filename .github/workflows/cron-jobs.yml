@@ -1,0 +1,74 @@
+name: CourseLab Scheduled Crons
+
+on:
+  schedule:
+    - cron: "0 * * * *" # Hourly: trial reminders
+    - cron: "0 0 * * *" # Daily 00:00 UTC: billing
+    - cron: "0 2 * * *" # Daily 02:00 UTC: backup
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Which cron job to run"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - trial-reminders
+          - billing
+          - backup
+
+jobs:
+  trigger-cron:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger trial-reminders
+        if: >-
+          (github.event_name == 'schedule' && github.event.schedule == '0 * * * *') ||
+          (github.event_name == 'workflow_dispatch' && (inputs.job == 'all' || inputs.job == 'trial-reminders'))
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "APP_URL or CRON_SECRET is not set yet. Add them in Settings > Secrets and variables > Actions."
+            exit 0
+          fi
+          BASE_URL="${APP_URL%/}"
+          curl --fail-with-body -sS -X GET \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$BASE_URL/api/cron/trial-reminders"
+
+      - name: Trigger billing
+        if: >-
+          (github.event_name == 'schedule' && github.event.schedule == '0 0 * * *') ||
+          (github.event_name == 'workflow_dispatch' && (inputs.job == 'all' || inputs.job == 'billing'))
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "APP_URL or CRON_SECRET is not set yet. Add them in Settings > Secrets and variables > Actions."
+            exit 0
+          fi
+          BASE_URL="${APP_URL%/}"
+          curl --fail-with-body -sS -X GET \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$BASE_URL/api/cron/billing"
+
+      - name: Trigger backup
+        if: >-
+          (github.event_name == 'schedule' && github.event.schedule == '0 2 * * *') ||
+          (github.event_name == 'workflow_dispatch' && (inputs.job == 'all' || inputs.job == 'backup'))
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "APP_URL or CRON_SECRET is not set yet. Add them in Settings > Secrets and variables > Actions."
+            exit 0
+          fi
+          BASE_URL="${APP_URL%/}"
+          curl --fail-with-body -sS -X GET \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$BASE_URL/api/cron/backup"
