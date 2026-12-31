@@ -1,6 +1,6 @@
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
-import { getRedis, getUpstashCredentials } from "../redis";
+import { getRedis, getUpstashCredentials, isUsingInMemoryRedis } from "../redis";
 
 export interface RateLimitResult {
   allowed: boolean;
@@ -14,6 +14,7 @@ function getUpstashLimiter(
   maxRequests: number,
   windowSeconds: number,
 ): Ratelimit | null {
+  if (isUsingInMemoryRedis()) return null;
   const creds = getUpstashCredentials();
   if (!creds) return null;
 

@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Locale } from "@/i18n/routing";
 import { getLocalizedText } from "@/lib/schemas/common";
 import { requireRole } from "@/server/auth/session";
-import { getAllAnnouncements, getAllFaqs } from "@/server/repositories";
+import { getAllAnnouncements, getAllContactInquiries, getAllFaqs } from "@/server/repositories";
 
 export const dynamic = "force-dynamic";
 
@@ -18,10 +18,11 @@ export default async function AdminContentPage({
   setRequestLocale(locale);
 
   await requireRole(["admin"], locale);
-  const [tAdmin, announcements, faqs] = await Promise.all([
+  const [tAdmin, announcements, faqs, inquiries] = await Promise.all([
     getTranslations("Portals.admin"),
     getAllAnnouncements(),
     getAllFaqs(),
+    getAllContactInquiries(),
   ]);
 
   return (
@@ -86,6 +87,35 @@ export default async function AdminContentPage({
           </div>
         </section>
       </div>
+
+      {/* Live Contact Form Inquiries from Redis */}
+      <section className="mt-10">
+        <h2 className="font-heading text-brand-primary text-xl font-bold">
+          Contact Form Inquiries ({inquiries.length})
+        </h2>
+        {inquiries.length === 0 ? (
+          <Card className="mt-4 p-5">
+            <p className="text-muted-foreground text-sm">No contact inquiries submitted yet.</p>
+          </Card>
+        ) : (
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {inquiries.map((inq) => (
+              <Card key={inq.id}>
+                <CardHeader className="pb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <CardTitle className="text-base">{inq.name}</CardTitle>
+                    <Badge variant="secondary">{inq.topic}</Badge>
+                  </div>
+                  <p className="text-muted-foreground font-mono text-xs break-all">
+                    {inq.email} • {inq.phone}
+                  </p>
+                </CardHeader>
+                <CardContent className="text-text-body text-sm">{inq.message}</CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }
