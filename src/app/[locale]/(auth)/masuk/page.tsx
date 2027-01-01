@@ -34,46 +34,57 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
     redirect({ href: getHomePathForRole(existingUser.role), locale });
   }
 
-  const t = await getTranslations("Auth");
-  const showDemo = process.env.VERCEL !== "1" || process.env.ENABLE_DEMO_LOGIN === "true";
+  const [tAuth, tPortals] = await Promise.all([
+    getTranslations("Auth"),
+    getTranslations("Portals"),
+  ]);
+
   const demoPassword = process.env.SEED_DEMO_PASSWORD ?? "CourseLabDemo123!";
   const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "CourseLabAdmin123!";
 
-  const demoAccounts: DemoAccountPreset[] = showDemo
-    ? [
-        {
-          role: "parent",
-          label: `${t("roles.parent")} (Ibu Ratna)`,
-          email: "parent@courselab.id",
-          password: demoPassword,
-        },
-        {
-          role: "student",
-          label: `${t("roles.student")} (Kevin)`,
-          email: "student@courselab.id",
-          password: demoPassword,
-        },
-        {
-          role: "tutor",
-          label: `${t("roles.tutor")} (Laoshi Mei Lin)`,
-          email: "tutor@courselab.id",
-          password: demoPassword,
-        },
-        {
-          role: "admin",
-          label: t("roles.admin"),
-          email: "admin@courselab.id",
-          password: adminPassword,
-        },
-      ]
-    : [];
+  const demoAccounts: DemoAccountPreset[] = [
+    {
+      role: "parent",
+      badge: tAuth("roles.parent"),
+      label: "Ibu Ratna Wijaya",
+      description: tPortals("quickLoginRoles.parent"),
+      email: "parent@courselab.id",
+      password: demoPassword,
+    },
+    {
+      role: "student",
+      badge: tAuth("roles.student"),
+      label: "Kevin Pratama",
+      description: tPortals("quickLoginRoles.student"),
+      email: "student@courselab.id",
+      password: demoPassword,
+    },
+    {
+      role: "tutor",
+      badge: tAuth("roles.tutor"),
+      label: "Laoshi Mei Lin",
+      description: tPortals("quickLoginRoles.tutor"),
+      email: "tutor@courselab.id",
+      password: demoPassword,
+    },
+    {
+      role: "admin",
+      badge: tAuth("roles.admin"),
+      label: "CourseLab Admin",
+      description: tPortals("quickLoginRoles.admin"),
+      email: "admin@courselab.id",
+      password: adminPassword,
+    },
+  ];
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-14 sm:px-6">
+    <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
       <Card>
         <CardHeader>
-          <h1 className="font-heading text-brand-primary text-3xl font-bold">{t("loginTitle")}</h1>
-          <p className="text-muted-foreground mt-1 text-sm">{t("loginSubtitle")}</p>
+          <h1 className="font-heading text-brand-primary text-3xl font-bold">
+            {tAuth("loginTitle")}
+          </h1>
+          <p className="text-muted-foreground mt-1 text-sm">{tAuth("loginSubtitle")}</p>
         </CardHeader>
         <CardContent>
           <LoginForm demoAccounts={demoAccounts} />

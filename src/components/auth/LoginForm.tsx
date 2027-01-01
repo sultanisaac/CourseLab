@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { ArrowRight, KeyRound } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -9,7 +11,9 @@ import { loginAction, resendVerificationAction } from "@/server/actions/auth";
 
 export interface DemoAccountPreset {
   role: "parent" | "student" | "tutor" | "admin";
+  badge: string;
   label: string;
+  description: string;
   email: string;
   password: string;
 }
@@ -73,7 +77,7 @@ export function LoginForm({ demoAccounts = [] }: LoginFormProps) {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         {errorMsg && (
           <div
@@ -171,31 +175,63 @@ export function LoginForm({ demoAccounts = [] }: LoginFormProps) {
       {demoAccounts.length > 0 && (
         <div
           data-testid="demo-quick-login"
-          className="border-brand-primary/20 bg-surface-tint/60 rounded-xl border p-4"
+          className="border-brand-primary/20 bg-surface-tint/60 rounded-xl border p-4 sm:p-5"
         >
-          <p className="font-heading text-brand-primary text-sm font-bold">
-            {tPortals("quickLoginTitle")}
-          </p>
-          <p className="text-text-body mt-0.5 text-xs">{tPortals("quickLoginSubtitle")}</p>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <div className="flex items-center gap-2">
+            <KeyRound className="text-brand-primary h-4 w-4 shrink-0" aria-hidden="true" />
+            <h2 className="font-heading text-brand-primary text-base font-bold">
+              {tPortals("quickLoginTitle")}
+            </h2>
+          </div>
+          <p className="text-text-body mt-1 text-xs sm:text-sm">{tPortals("quickLoginSubtitle")}</p>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {demoAccounts.map((acct) => (
-              <button
+              <div
                 key={acct.role}
-                type="button"
-                disabled={isPending}
-                data-testid={`quick-login-${acct.role}`}
-                onClick={() => {
-                  setEmail(acct.email);
-                  setPassword(acct.password);
-                  submitCredentials(acct.email, acct.password);
-                }}
-                className="border-border hover:border-brand-primary hover:bg-surface-tint flex min-h-12 min-w-0 cursor-pointer flex-col items-start rounded-lg border bg-white px-3 py-2 text-left transition-colors"
+                className="border-border flex min-w-0 flex-col justify-between rounded-xl border bg-white p-3.5 shadow-2xs"
               >
-                <span className="text-brand-primary text-xs font-bold">{acct.label}</span>
-                <span className="text-muted-foreground font-mono text-[11px] break-all">
-                  {acct.email}
-                </span>
-              </button>
+                <div className="min-w-0 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <Badge variant={acct.role === "admin" ? "default" : "secondary"}>
+                      {acct.badge}
+                    </Badge>
+                    <span className="text-text-strong text-xs font-semibold">{acct.label}</span>
+                  </div>
+                  <p className="text-text-body text-xs leading-relaxed">{acct.description}</p>
+                  <div className="bg-surface-muted/70 space-y-0.5 rounded-lg px-2.5 py-2 font-mono text-[11px] leading-snug">
+                    <p className="text-text-strong break-all">
+                      <span className="text-muted-foreground font-sans font-semibold">
+                        {tPortals("quickLoginEmail")}:{" "}
+                      </span>
+                      {acct.email}
+                    </p>
+                    <p className="text-text-strong break-all">
+                      <span className="text-muted-foreground font-sans font-semibold">
+                        {tPortals("quickLoginPassword")}:{" "}
+                      </span>
+                      {acct.password}
+                    </p>
+                  </div>
+                </div>
+
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={isPending}
+                  data-testid={`quick-login-${acct.role}`}
+                  onClick={() => {
+                    setEmail(acct.email);
+                    setPassword(acct.password);
+                    submitCredentials(acct.email, acct.password);
+                  }}
+                  className="mt-3 w-full"
+                >
+                  <span>{tPortals("quickLoginCta")}</span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </Button>
+              </div>
             ))}
           </div>
         </div>

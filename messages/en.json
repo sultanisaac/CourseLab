@@ -590,8 +590,17 @@
     }
   },
   "Portals": {
-    "quickLoginTitle": "Local Demo Accounts (Click to Quick-Fill)",
-    "quickLoginSubtitle": "All 4 account roles are pre-seeded for quick local testing:",
+    "quickLoginTitle": "Demo Testing Accounts (All 4 Roles)",
+    "quickLoginSubtitle": "Click any role card below to log in instantly, or use the credentials manually:",
+    "quickLoginEmail": "Email",
+    "quickLoginPassword": "Password",
+    "quickLoginCta": "1-Click Login",
+    "quickLoginRoles": {
+      "parent": "Switch between 2 children (Alya & Bima), view progress & PDF reports, and test invoice checkout.",
+      "student": "View personal JLPT N3 schedule, skill radar progress, invoices, and private report card.",
+      "tutor": "Mark student attendance, write session notes, update skill scores, and manage availability.",
+      "admin": "View live KPIs and manage programs, classes, trials, students, tutors, invoices, and settings."
+    },
     "nav": {
       "dashboard": "Dashboard",
       "schedule": "My Schedule",

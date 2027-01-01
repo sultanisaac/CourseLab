@@ -590,8 +590,17 @@
     }
   },
   "Portals": {
-    "quickLoginTitle": "Akun Demo Lokal (Klik untuk Isi Cepat)",
-    "quickLoginSubtitle": "Semua 4 peran tersedia untuk pengujian lokal yang cepat:",
+    "quickLoginTitle": "Akun Pengujian Demo (Semua 4 Peran)",
+    "quickLoginSubtitle": "Klik salah satu kartu peran di bawah untuk langsung masuk, atau ketik akun secara manual:",
+    "quickLoginEmail": "Email",
+    "quickLoginPassword": "Kata Sandi",
+    "quickLoginCta": "Masuk Sekali Klik",
+    "quickLoginRoles": {
+      "parent": "Pantau 2 anak (Alya & Bima), lihat grafik progres & rapor PDF, serta uji bayar SPP.",
+      "student": "Lihat jadwal pribadi JLPT N3, progres keahlian, tagihan, dan rapor PDF sendiri.",
+      "tutor": "Isi absensi kelas, tulis catatan sesi, perbarui skor keahlian, dan atur ketersediaan.",
+      "admin": "Pantau KPI langsung dan kelola program, kelas, trial, siswa, pengajar, tagihan & pengaturan."
+    },
     "nav": {
       "dashboard": "Ringkasan",
       "schedule": "Jadwal Saya",
